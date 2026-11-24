@@ -25,7 +25,7 @@ export const featuredPost = {
   author: "CodingZen Team",
   readMins: 6,
   href: "#",
-  image: "/images/blog/featured-rocket.jpg",
+  image: "/images/blog/featured-rocket.png",
 };
 
 export const popularReads = [

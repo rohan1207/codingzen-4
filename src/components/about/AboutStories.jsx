@@ -153,7 +153,7 @@ export default function AboutStories() {
               <span className="h-5 w-[2px] rotate-[18deg] rounded-full bg-ember" />
             </span>
 
-            <FloatPill delay={0} className="left-0 top-[38%] sm:-left-2">
+            <FloatPill delay={0} className="left-0 top-[38%] max-sm:hidden sm:-left-2">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-[#EDE4FB] text-[#7C5CBF]">
                 <Code2 size={12} strokeWidth={2.4} />
               </span>
@@ -162,7 +162,7 @@ export default function AboutStories() {
               </span>
             </FloatPill>
 
-            <FloatPill delay={0.4} className="right-0 top-[14%] sm:-right-1">
+            <FloatPill delay={0.4} className="right-0 top-[14%] max-sm:hidden sm:-right-1">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-[#FFE8D6] text-[#EA580C]">
                 <Trophy size={12} strokeWidth={2.4} />
               </span>
@@ -171,7 +171,7 @@ export default function AboutStories() {
               </span>
             </FloatPill>
 
-            <FloatPill delay={0.85} className="bottom-[8%] right-0 sm:-right-2">
+            <FloatPill delay={0.85} className="bottom-[8%] right-0 max-sm:hidden sm:-right-2">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-[#FCE4EC] text-[#E84438]">
                 <Rocket size={12} strokeWidth={2.4} />
               </span>
@@ -417,7 +417,7 @@ export default function AboutStories() {
             </div>
             <a
               href="/#trial"
-              className="relative inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+              className="relative inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
               style={{ backgroundColor: INK }}
             >
               Book a free trial

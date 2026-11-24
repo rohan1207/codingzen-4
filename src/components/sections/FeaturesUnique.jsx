@@ -69,7 +69,7 @@ export default function FeaturesUnique() {
         {/* Phone: tabs above panel; lg+: side-by-side */}
         <div className="mt-5 grid min-h-0 shrink grid-cols-1 items-stretch gap-3 sm:mt-6 lg:mt-7 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.28fr)] lg:gap-4">
           <ul
-            className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:flex-col lg:justify-center lg:overflow-visible lg:pb-0 lg:gap-2 [&::-webkit-scrollbar]:hidden"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:mx-0 lg:flex-col lg:justify-center lg:gap-2 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden"
             role="tablist"
             aria-label="Unique strengths"
           >

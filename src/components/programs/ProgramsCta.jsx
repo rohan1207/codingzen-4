@@ -37,7 +37,7 @@ export default function ProgramsCta() {
           </div>
           <a
             href="/contact"
-            className="inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+            className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
             style={{ backgroundColor: INK }}
           >
             Contact Us

@@ -67,7 +67,7 @@ export default function AboutHero() {
           <div className="mt-6 flex flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:gap-3">
             <a
               href="/#programs"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
               style={{ backgroundColor: INK }}
             >
               Browse courses
@@ -75,7 +75,7 @@ export default function AboutHero() {
             </a>
             <a
               href="#team"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:border-black/20"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:border-black/20 sm:w-auto"
               style={{ borderColor: LINE }}
             >
               Meet our team
@@ -105,7 +105,7 @@ export default function AboutHero() {
 
           <FloatPill
             delay={0}
-            className="left-[2%] top-[42%] sm:left-0 sm:top-[40%]"
+            className="left-[2%] top-[42%] max-sm:hidden sm:left-0 sm:top-[40%]"
           >
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#EDE4FB] text-[#7C5CBF]">
               <Code2 size={12} strokeWidth={2.4} />
@@ -117,7 +117,7 @@ export default function AboutHero() {
 
           <FloatPill
             delay={0.45}
-            className="right-[4%] top-[12%] sm:right-[2%] sm:top-[10%]"
+            className="right-[4%] top-[12%] max-sm:hidden sm:right-[2%] sm:top-[10%]"
           >
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#FCE4EC] text-[#E84438]">
               <Sparkles size={12} strokeWidth={2.4} />
@@ -129,7 +129,7 @@ export default function AboutHero() {
 
           <FloatPill
             delay={0.9}
-            className="bottom-[10%] right-[2%] sm:bottom-[12%] sm:right-0"
+            className="bottom-[10%] right-[2%] max-sm:hidden sm:bottom-[12%] sm:right-0"
           >
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#FFE8D6] text-[#EA580C]">
               <Box size={12} strokeWidth={2.4} />

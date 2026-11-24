@@ -336,7 +336,7 @@ export default function AboutTestimonials() {
               <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 <a
                   href="/#trial"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
                   style={{ backgroundColor: INK }}
                 >
                   Schedule a consultation
@@ -344,7 +344,7 @@ export default function AboutTestimonials() {
                 </a>
                 <a
                   href="/#programs"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:border-black/20"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:border-black/20 sm:w-auto"
                   style={{ borderColor: LINE }}
                 >
                   Browse courses

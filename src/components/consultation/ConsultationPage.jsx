@@ -56,7 +56,7 @@ function ScheduleBtn({
   return (
     <a
       href={href}
-      className={`inline-flex items-center gap-2 rounded-full font-display font-medium text-white transition hover:brightness-110 ${
+      className={`inline-flex w-full items-center justify-center gap-2 rounded-full font-display font-medium text-white transition hover:brightness-110 sm:w-auto ${
         compact
           ? "min-h-[42px] px-4 py-2.5 text-[13px]"
           : "min-h-[46px] px-5 py-3 text-[14px]"

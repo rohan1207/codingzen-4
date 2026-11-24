@@ -40,7 +40,7 @@ function RotatingWord() {
   }, []);
 
   return (
-    <span className="relative inline-block max-w-full align-baseline whitespace-nowrap">
+    <span className="relative inline-block max-w-full align-baseline whitespace-normal sm:whitespace-nowrap">
       <span
         aria-hidden
         className="inline-block max-w-full select-none"
@@ -58,7 +58,7 @@ function RotatingWord() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.em
           key={BUILD_WORDS[index]}
-          className="absolute left-0 top-0 max-w-full whitespace-nowrap"
+          className="absolute left-0 top-0 max-w-full whitespace-normal sm:whitespace-nowrap"
           style={{
             color: RED,
             fontFamily: SERIF,

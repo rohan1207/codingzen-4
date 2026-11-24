@@ -29,7 +29,7 @@ export default function ProgramsHero() {
       className="relative overflow-x-clip pt-24 pb-8 sm:pt-28 sm:pb-10 lg:pt-32 lg:pb-12"
       style={{ backgroundColor: CREAM }}
     >
-      <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:px-12">
+      <div className="relative mx-auto grid w-full max-w-[1180px] grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -60,7 +60,7 @@ export default function ProgramsHero() {
           <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
             <a
               href="/#trial"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
               style={{ backgroundColor: INK }}
             >
               Request a trial class
@@ -68,7 +68,7 @@ export default function ProgramsHero() {
             </a>
             <a
               href="/#trial"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:border-black/20"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:border-black/20 sm:w-auto"
               style={{ borderColor: LINE }}
             >
               Schedule a consultation
@@ -81,32 +81,30 @@ export default function ProgramsHero() {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.08 }}
-          className="relative mx-auto aspect-[5/4] w-full max-w-[520px] lg:max-w-none"
+          className="relative mx-auto aspect-[5/4] w-full max-w-[480px] sm:max-w-[560px] lg:max-w-none"
         >
-          <div
-            aria-hidden
-            className="absolute left-[6%] top-[4%] h-[90%] w-[88%] rounded-[46%_54%_48%_52%/50%_42%_58%_50%] bg-[#D9C8F0]"
-          />
-          <div className="absolute inset-x-[8%] bottom-0 top-[6%] overflow-hidden">
+          <div className="absolute inset-0">
             <Image
-              src="/images/programs-page/hero-boy.jpg"
+              src="/images/programs-page/hero-boy.png"
               alt="Student learning coding at CodingZen"
               fill
               unoptimized
               priority
-              className="object-contain object-bottom"
-              sizes="(max-width: 1024px) 90vw, 520px"
+              className="object-contain object-center drop-shadow-[0_22px_40px_rgba(0,0,0,0.14)]"
+              sizes="(max-width: 1024px) 92vw, 600px"
             />
           </div>
 
-          <FloatPill delay={0} className="left-0 top-[18%] sm:-left-1">
+          <FloatPill delay={0} className="left-0 top-[16%] max-sm:hidden sm:-left-2">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#EDE4FB] text-[#7C5CBF]">
               <Sparkles size={12} strokeWidth={2.4} />
             </span>
-            <span className="font-display text-[12px] font-medium text-ink">AI</span>
+            <span className="font-display text-[12px] font-medium text-ink">
+              AI
+            </span>
           </FloatPill>
 
-          <FloatPill delay={0.35} className="left-[2%] top-[48%]">
+          <FloatPill delay={0.35} className="left-[2%] top-[46%] max-sm:hidden sm:left-0">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#EDE4FB] text-[#7C5CBF]">
               <Code2 size={12} strokeWidth={2.4} />
             </span>
@@ -115,7 +113,7 @@ export default function ProgramsHero() {
             </span>
           </FloatPill>
 
-          <FloatPill delay={0.7} className="right-0 top-[14%] sm:-right-1">
+          <FloatPill delay={0.7} className="right-0 top-[12%] max-sm:hidden sm:-right-2">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#FFF3D6] text-[#D97706]">
               <Gamepad2 size={12} strokeWidth={2.4} />
             </span>
@@ -124,7 +122,7 @@ export default function ProgramsHero() {
             </span>
           </FloatPill>
 
-          <FloatPill delay={1} className="bottom-[10%] right-0 sm:-right-1">
+          <FloatPill delay={1} className="bottom-[12%] right-0 max-sm:hidden sm:-right-1">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-[#FFF3D6] text-[#D97706]">
               <Box size={12} strokeWidth={2.4} />
             </span>

@@ -132,10 +132,16 @@
 
   html {
     @apply font-display;
-    /* ~110% browser zoom feel at default 100% zoom */
-    font-size: 108%;
+    /* Phone stays at 100% for breathing room; slightly larger from tablet up */
+    font-size: 100%;
     overflow-x: clip;
     width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 108%;
+    }
   }
 
   body {

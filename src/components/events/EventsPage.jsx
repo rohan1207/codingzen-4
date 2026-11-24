@@ -83,14 +83,14 @@ export default function EventsPage() {
             <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
               <a
                 href="#upcoming"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition hover:bg-[#222]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white transition hover:bg-[#222] sm:w-auto"
               >
                 Upcoming Events
                 <ArrowUpRight size={15} />
               </a>
               <a
                 href="#past"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border bg-white px-5 text-sm font-medium text-ink transition hover:text-ember"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border bg-white px-5 text-sm font-medium text-ink transition hover:text-ember sm:w-auto"
                 style={{ borderColor: LINE }}
               >
                 Past Events
@@ -170,13 +170,13 @@ export default function EventsPage() {
       {/* Categories */}
       <section className="relative overflow-x-clip pb-8 sm:pb-10 lg:pb-12">
         <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-2 gap-3 rounded-[1.5rem] bg-white p-4 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.28)] sm:grid-cols-4 sm:gap-2 sm:rounded-[1.75rem] sm:p-5">
+          <div className="grid grid-cols-1 gap-2.5 rounded-[1.5rem] bg-white p-4 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.28)] sm:grid-cols-2 sm:gap-3 sm:rounded-[1.75rem] sm:p-5 lg:grid-cols-4 lg:gap-2">
             {eventCategories.map((c) => {
               const Icon = categoryIcons[c.icon] ?? CalendarDays;
               return (
                 <div
                   key={c.id}
-                  className="flex items-start gap-3 rounded-[1.15rem] px-2 py-2 sm:px-3 sm:py-2.5"
+                  className="flex items-start gap-3 rounded-[1.15rem] px-2 py-2.5 sm:px-3 sm:py-2.5"
                 >
                   <span
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"

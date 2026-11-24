@@ -228,17 +228,12 @@ export default function ProgramsGrid() {
                       </div>
 
                       <div className="relative mx-auto aspect-[5/4] w-full max-w-[320px] lg:max-w-none">
-                        <div
-                          aria-hidden
-                          className="absolute inset-[8%] rounded-[42%_58%_48%_52%/50%_44%_56%_50%] opacity-70"
-                          style={{ backgroundColor: `${program.accent}33` }}
-                        />
                         <Image
                           src={program.image}
                           alt={program.name}
                           fill
                           unoptimized
-                          className="object-contain object-bottom drop-shadow-[0_16px_28px_rgba(0,0,0,0.16)]"
+                          className="object-contain object-center drop-shadow-[0_16px_28px_rgba(0,0,0,0.16)]"
                           sizes="(max-width: 1024px) 70vw, 340px"
                         />
 
@@ -268,7 +263,7 @@ export default function ProgramsGrid() {
 
         {/* Bottom features */}
         <ul
-          className="mt-8 grid grid-cols-2 gap-3 rounded-[1.35rem] border bg-white p-3 sm:mt-10 sm:grid-cols-4 sm:gap-2 sm:rounded-[1.5rem] sm:p-4"
+          className="mt-8 grid grid-cols-1 gap-2.5 rounded-[1.35rem] border bg-white p-3 sm:mt-10 sm:grid-cols-2 sm:gap-3 sm:rounded-[1.5rem] sm:p-4 lg:grid-cols-4 lg:gap-2"
           style={{ borderColor: LINE }}
         >
           {programTrackFeatures.map((item, i) => {

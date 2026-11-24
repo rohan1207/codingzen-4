@@ -171,7 +171,7 @@ export default function FaqPage() {
       {/* Category pills */}
       <section className="relative overflow-x-clip pb-6 sm:pb-8">
         <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-8 lg:px-12">
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+          <ul className="-mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 lg:gap-4 [&::-webkit-scrollbar]:hidden">
             {faqCategories.map((cat, i) => {
               const Icon = categoryIcons[cat.icon] ?? Info;
               const isActive = active === cat.id;
@@ -182,6 +182,7 @@ export default function FaqPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.04 }}
+                  className="w-[min(72vw,11.5rem)] shrink-0 sm:w-auto"
                 >
                   <button
                     type="button"

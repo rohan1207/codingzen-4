@@ -83,7 +83,7 @@ export default function CareersPage() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={careersHero.primaryCta.href}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
                 style={{ backgroundColor: INK }}
               >
                 {careersHero.primaryCta.label}
@@ -91,7 +91,7 @@ export default function CareersPage() {
               </a>
               <a
                 href={careersHero.secondaryCta.href}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:bg-[#f7f4ee]"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border bg-white px-5 py-3 font-display text-[14px] font-medium text-ink transition hover:bg-[#f7f4ee] sm:w-auto"
                 style={{ borderColor: LINE }}
               >
                 {careersHero.secondaryCta.label}
@@ -124,7 +124,7 @@ export default function CareersPage() {
 
             <motion.div
               animate={float(0.15)}
-              className="absolute left-0 top-[22%] z-[2] inline-flex items-center gap-2 rounded-full border border-white/80 bg-white px-3 py-2 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.3)] sm:-left-1"
+              className="absolute left-0 top-[22%] z-[2] inline-flex items-center gap-2 rounded-full border border-white/80 bg-white px-3 py-2 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.3)] max-sm:hidden sm:-left-1"
             >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-[#EDE4FB] text-[#7C5CBF]">
                 <Users size={13} strokeWidth={2.3} />
@@ -136,7 +136,7 @@ export default function CareersPage() {
 
             <motion.div
               animate={float(0.55)}
-              className="absolute bottom-[18%] left-1 z-[2] inline-flex items-center gap-2 rounded-full border border-white/80 bg-white px-3 py-2 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.3)] sm:left-2"
+              className="absolute bottom-[18%] left-1 z-[2] inline-flex items-center gap-2 rounded-full border border-white/80 bg-white px-3 py-2 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.3)] max-sm:hidden sm:left-2"
             >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-[#FFF0C8] text-[#D4A017]">
                 <GraduationCap size={13} strokeWidth={2.3} />

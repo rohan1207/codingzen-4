@@ -241,7 +241,7 @@ export default function HackathonPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
             {stacks.map((s) => (
               <div
                 key={s.id}
@@ -341,12 +341,12 @@ export default function HackathonPage() {
           </div>
 
           <div id="entries" className="relative">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+            <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
               {visibleEntries.map((e) => (
                 <button
                   key={e.id}
                   type="button"
-                  className="group relative aspect-[16/10] overflow-hidden rounded-[1.35rem] bg-[#EDE8DC] text-left shadow-[0_14px_32px_-22px_rgba(0,0,0,0.3)] sm:rounded-[1.5rem]"
+                  className="group relative aspect-[16/10] w-[min(82vw,300px)] shrink-0 snap-start overflow-hidden rounded-[1.35rem] bg-[#EDE8DC] text-left shadow-[0_14px_32px_-22px_rgba(0,0,0,0.3)] sm:w-auto sm:rounded-[1.5rem]"
                 >
                   <Image
                     src={e.image}

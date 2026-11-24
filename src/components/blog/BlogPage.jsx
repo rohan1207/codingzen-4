@@ -139,19 +139,15 @@ export default function BlogPage() {
             transition={{ duration: 0.6, delay: 0.08 }}
             className="relative mx-auto aspect-[5/4] w-full max-w-[480px] lg:max-w-none"
           >
-            <div
-              aria-hidden
-              className="absolute left-[8%] top-[6%] h-[88%] w-[84%] rounded-[48%_52%_45%_55%/50%_42%_58%_50%] bg-[#D9C8F0]"
-            />
-            <div className="absolute inset-x-[10%] bottom-0 top-[8%] overflow-hidden">
+            <div className="absolute inset-0 overflow-hidden">
               <Image
-                src="/images/blog/hero-girl.jpg"
+                src="/images/blog/hero-girl.png"
                 alt="Young coder reading CodingZen blogs"
                 fill
                 unoptimized
                 priority
-                className="object-contain object-bottom"
-                sizes="(max-width: 1024px) 90vw, 480px"
+                className="object-contain object-center"
+                sizes="(max-width: 1024px) 90vw, 520px"
               />
             </div>
 
@@ -227,7 +223,7 @@ export default function BlogPage() {
               >
                 {featuredPost.tag}
               </span>
-              <h2 className="mt-3 font-display text-[clamp(1.45rem,3.5vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink">
+              <h2 className="mt-3 font-display text-[clamp(1.35rem,5.5vw,2.15rem)] font-medium leading-[1.15] tracking-[-0.03em] text-ink">
                 {featuredPost.titleBefore} <Em>{featuredPost.accent}</Em>
               </h2>
               <p
@@ -240,7 +236,7 @@ export default function BlogPage() {
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-ember shadow-sm">
                   <Sparkles size={14} />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="font-display text-[13px] font-medium text-ink">
                     {featuredPost.author}
                   </p>
@@ -251,7 +247,7 @@ export default function BlogPage() {
               </div>
               <a
                 href={featuredPost.href}
-                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 font-display text-[13px] font-medium text-white transition hover:brightness-110"
+                className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-[13px] font-medium text-white transition hover:brightness-110 sm:w-auto"
                 style={{ backgroundColor: INK }}
               >
                 Read full article
@@ -262,7 +258,7 @@ export default function BlogPage() {
             <motion.div
               aria-hidden
               animate={float(0.2)}
-              className="pointer-events-none absolute -right-2 bottom-2 h-[150px] w-[150px] sm:right-4 sm:bottom-4 sm:h-[190px] sm:w-[190px]"
+              className="pointer-events-none relative mx-auto mt-6 h-36 w-36 sm:absolute sm:right-3 sm:bottom-3 sm:mx-0 sm:mt-0 sm:h-[200px] sm:w-[200px]"
             >
               <Image
                 src={featuredPost.image}
@@ -270,7 +266,7 @@ export default function BlogPage() {
                 fill
                 unoptimized
                 className="object-contain drop-shadow-[0_16px_28px_rgba(109,40,217,0.22)]"
-                sizes="190px"
+                sizes="200px"
               />
             </motion.div>
           </motion.article>
@@ -495,7 +491,7 @@ export default function BlogPage() {
                   </div>
                   <button
                     type="submit"
-                    className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110"
+                    className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full px-5 py-3 font-display text-[14px] font-medium text-white transition hover:brightness-110 sm:w-auto"
                     style={{ backgroundColor: INK }}
                   >
                     Subscribe

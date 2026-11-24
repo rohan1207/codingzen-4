@@ -159,8 +159,8 @@ function MobileItem({ link, activeHref, onNavigate }) {
       <a
         href={link.href}
         onClick={() => onNavigate(link.href)}
-        className={`min-h-[48px] rounded-xl px-3 py-3.5 font-display text-[15px] font-medium tracking-[-0.02em] transition sm:text-base ${
-          active ? "bg-ink text-white" : "text-txt hover:bg-[#f3f3f3]"
+        className={`flex min-h-[52px] items-center rounded-2xl px-4 py-3.5 font-display text-[16px] font-medium tracking-[-0.02em] transition ${
+          active ? "bg-ink text-white" : "text-ink hover:bg-white"
         }`}
       >
         {link.label}
@@ -169,45 +169,60 @@ function MobileItem({ link, activeHref, onNavigate }) {
   }
 
   return (
-    <div>
+    <div className="rounded-2xl">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-3 py-3.5 font-display text-[15px] font-medium tracking-[-0.02em] transition sm:text-base ${
-          active ? "bg-ink text-white" : "text-txt hover:bg-[#f3f3f3]"
+        className={`flex min-h-[52px] w-full items-center justify-between rounded-2xl px-4 py-3.5 font-display text-[16px] font-medium tracking-[-0.02em] transition ${
+          active || open ? "bg-white text-ink shadow-sm" : "text-ink hover:bg-white"
         }`}
       >
         {link.label}
-        <ChevronDown size={16} className={`transition ${open ? "rotate-180" : ""}`} />
+        <ChevronDown
+          size={18}
+          className={`shrink-0 transition ${open ? "rotate-180" : ""}`}
+        />
       </button>
-      <AnimatePresence>
-        {open && (
+      <AnimatePresence initial={false}>
+        {open ? (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22 }}
             className="overflow-hidden"
           >
-            <div className="mt-1 flex flex-col border-l-2 border-[#E6E0D6] py-0.5 pl-2 sm:pl-3">
-              {link.children.map((child) => (
-                <a
-                  key={`${link.label}-${child.label}`}
-                  href={child.href}
-                  {...(child.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  onClick={() => {
-                    if (!child.external) onNavigate(child.href);
-                  }}
-                  className="min-h-[42px] px-3 py-2.5 font-display text-sm font-medium text-[#5c564e] transition hover:bg-[#F7F4EE] hover:text-ink sm:text-[15px]"
-                >
-                  {child.label}
-                </a>
-              ))}
+            <div className="mt-1 mb-1 flex flex-col gap-0.5 rounded-2xl bg-white/70 py-1.5 pl-2">
+              {link.children.map((child) => {
+                const childActive =
+                  activeHref === child.href ||
+                  (typeof child.href === "string" &&
+                    child.href !== "/" &&
+                    activeHref?.startsWith?.(child.href));
+                return (
+                  <a
+                    key={`${link.label}-${child.label}`}
+                    href={child.href}
+                    {...(child.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    onClick={() => {
+                      if (!child.external) onNavigate(child.href);
+                    }}
+                    className={`min-h-[46px] rounded-xl border-l-2 px-4 py-2.5 font-display text-[15px] font-medium transition ${
+                      childActive
+                        ? "border-ember bg-[#F7F4EE] text-ink"
+                        : "border-transparent text-[#5c564e] hover:border-[#D8D0C4] hover:bg-[#F7F4EE] hover:text-ink"
+                    }`}
+                  >
+                    {child.label}
+                  </a>
+                );
+              })}
             </div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </div>
   );
@@ -298,9 +313,11 @@ export default function Navbar() {
 
   return (
     <header
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full max-w-[100vw] overflow-x-clip px-3 pt-[max(0.375rem,env(safe-area-inset-top))] sm:px-4 sm:pt-2 lg:px-5 lg:pt-2.5"
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 w-full max-w-[100vw] ${
+        open ? "overflow-visible" : "overflow-x-clip"
+      } px-3 pt-[max(0.375rem,env(safe-area-inset-top))] sm:px-4 sm:pt-2 lg:px-5 lg:pt-2.5`}
     >
-      {/* Desktop / tablet floating pill */}
+      {/* Desktop floating pill */}
       <div
         className="pointer-events-auto mx-auto hidden w-full max-w-[min(1200px,calc(100vw-2.5rem))] items-center justify-between gap-2 rounded-full border bg-white px-2.5 py-2 shadow-[0_8px_30px_-18px_rgba(0,0,0,0.22)] transition xl:flex xl:gap-6 xl:px-5 xl:py-3"
         style={{ borderColor: LINE }}
@@ -323,51 +340,84 @@ export default function Navbar() {
         <TrialCta />
       </div>
 
-      {/* Mobile / tablet bar */}
-      <div
-        className={`pointer-events-auto mx-auto flex w-full max-w-[min(1440px,calc(100vw-1.5rem))] items-center justify-between gap-2 rounded-full border border-white/50 px-2.5 py-1.5 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:gap-3 sm:px-3 sm:py-2 xl:hidden ${
-          scrolled || open ? "bg-white/90" : "bg-white/70"
-        }`}
-      >
-        <div className="min-w-0 max-w-[58%] shrink overflow-hidden sm:max-w-none">
-          <Logo className="[&_img]:h-8 [&_img]:max-w-[140px] sm:[&_img]:h-10 sm:[&_img]:max-w-none" />
+      {/* Mobile / tablet top bar — hide while full-screen menu is open */}
+      {!open ? (
+        <div
+          className={`pointer-events-auto mx-auto flex w-full max-w-[min(1440px,calc(100vw-1.5rem))] items-center justify-between gap-2 rounded-full border border-white/50 px-2.5 py-1.5 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:gap-3 sm:px-3 sm:py-2 xl:hidden ${
+            scrolled ? "bg-white/90" : "bg-white/70"
+          }`}
+        >
+          <div className="min-w-0 max-w-[58%] shrink overflow-hidden sm:max-w-none">
+            <Logo className="[&_img]:h-8 [&_img]:max-w-[140px] sm:[&_img]:h-10 sm:[&_img]:max-w-none" />
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <TrialCta className="!hidden sm:!inline-flex scale-95" />
+            <button
+              type="button"
+              className="grid h-11 w-11 place-items-center rounded-full border border-black/5 bg-white/90 text-ink sm:h-10 sm:w-10"
+              aria-label="Open menu"
+              aria-expanded={false}
+              onClick={() => setOpen(true)}
+            >
+              <Menu size={18} />
+            </button>
+          </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <TrialCta className="!hidden sm:!inline-flex scale-95" />
-          <button
-            type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-black/5 bg-white/90 text-ink sm:h-10 sm:w-10"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </div>
+      ) : null}
 
+      {/* Full-screen phone menu */}
       <AnimatePresence>
-        {open && (
+        {open ? (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            className="pointer-events-auto mx-auto mt-2 max-h-[min(78dvh,560px)] w-full max-w-[min(1440px,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[1.35rem] border bg-white/98 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-xl backdrop-blur-xl sm:rounded-[1.5rem] sm:p-4 xl:hidden"
-            style={{ borderColor: LINE }}
+            key="mobile-cover"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto fixed inset-0 z-[60] flex h-dvh max-h-dvh flex-col overflow-hidden bg-[#F5F2EB] xl:hidden"
+            style={{
+              paddingTop: "max(0.75rem, env(safe-area-inset-top))",
+              paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+            }}
           >
-            <div className="flex flex-col gap-0.5">
-              {navLinks.map((link) => (
-                <MobileItem
-                  key={link.label}
-                  link={link}
-                  activeHref={activeHref}
-                  onNavigate={navigate}
-                />
-              ))}
+            <div className="flex shrink-0 items-center justify-between gap-3 px-4 pb-3 sm:px-5">
+              <Logo className="[&_img]:h-9 [&_img]:max-w-[150px] sm:[&_img]:h-10" />
+              <button
+                type="button"
+                className="grid h-11 w-11 place-items-center rounded-full border bg-white text-ink shadow-sm"
+                style={{ borderColor: LINE }}
+                aria-label="Close menu"
+                aria-expanded
+                onClick={() => setOpen(false)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <nav
+              className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-4 pb-4 [-webkit-overflow-scrolling:touch] sm:px-5"
+              style={{ touchAction: "pan-y" }}
+            >
+              <div className="mx-auto flex w-full max-w-lg flex-col gap-1 pb-2">
+                {navLinks.map((link) => (
+                  <MobileItem
+                    key={link.label}
+                    link={link}
+                    activeHref={activeHref}
+                    onNavigate={navigate}
+                  />
+                ))}
+              </div>
+            </nav>
+
+            <div
+              className="shrink-0 border-t bg-white/90 px-4 pt-3 backdrop-blur-sm sm:px-5"
+              style={{ borderColor: LINE }}
+            >
               <a
                 href="#trial"
                 onClick={() => setOpen(false)}
-                className="mt-2 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 font-display text-sm font-medium text-white sm:text-[15px]"
+                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-4 py-3.5 font-display text-[15px] font-medium text-white"
                 style={{ backgroundColor: INK }}
               >
                 <span
@@ -379,7 +429,7 @@ export default function Navbar() {
               </a>
             </div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </header>
   );
