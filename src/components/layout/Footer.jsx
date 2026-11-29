@@ -16,7 +16,7 @@ const programs = [
   { label: "Scratch", href: "#programs" },
   { label: "Web development", href: "#programs" },
   { label: "Python", href: "#programs" },
-  { label: "AI & ML", href: "#programs" },
+  { label: "AI & ML", href: "/programs/ai-explorers" },
 ];
 
 const company = [

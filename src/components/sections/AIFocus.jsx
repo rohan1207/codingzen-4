@@ -189,7 +189,7 @@ export default function AIFocus() {
               return (
                 <a
                   key={c.id}
-                  href="#programs"
+                  href="/programs/ai-explorers"
                   className={`${featured ? "sm:col-span-2" : "sm:col-span-1"} group relative overflow-hidden rounded-2xl border bg-white transition hover:border-black/20 ${
                     featured
                       ? "flex min-h-0 flex-col gap-3 p-3.5 sm:min-h-[8.5rem] sm:flex-row sm:items-stretch"
@@ -260,7 +260,7 @@ export default function AIFocus() {
           </div>
 
           <a
-            href="#trial"
+            href="/programs/ai-explorers"
             className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-full bg-ember px-6 py-3 text-sm font-medium text-white transition hover:brightness-110 sm:w-full lg:ml-auto lg:w-fit"
           >
             Explore AI courses

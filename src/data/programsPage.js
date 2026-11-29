@@ -94,6 +94,20 @@ export const learningPrograms = [
     floatIcon: "cube",
     href: "/programs/creator",
   },
+  {
+    id: "ai-explorers",
+    name: "AI Explorers",
+    ages: "7–10 Years",
+    ageShort: "7–10",
+    tagline: "Explore AI, Creatively",
+    body: "A guided, hands-on introduction to AI — art, stories and songs with a teacher by their side. No coding experience needed.",
+    image: "/images/ai-robot.png",
+    tint: "#F3E8FF",
+    accent: "#7C5CBF",
+    badge: "ai",
+    floatIcon: "sparkles",
+    href: "/programs/ai-explorers",
+  },
 ];
 
 export const programTrackFeatures = [

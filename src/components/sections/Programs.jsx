@@ -32,6 +32,16 @@ const cards = [
     tint: "from-[#f2f5f8] to-[#e8eef4]",
     cta: "Explore Creator courses",
   },
+  {
+    id: "ai-explorers",
+    name: "AI Explorers",
+    ages: "7–10 years",
+    focus: "Creative AI, safely",
+    outcome: "Art, stories & songs with AI",
+    art: "/images/ai-robot.png",
+    tint: "from-[#f3e8ff] to-[#ebe0f8]",
+    cta: "Explore AI Explorers",
+  },
 ];
 
 function ProgramCard({ program, className = "" }) {
@@ -76,7 +86,7 @@ function ProgramCard({ program, className = "" }) {
 }
 
 export default function Programs() {
-  const [a, b, c, d] = cards;
+  const [a, b, c, d, e] = cards;
 
   return (
     <section
@@ -117,6 +127,7 @@ export default function Programs() {
           <ProgramCard program={b} />
           <ProgramCard program={c} />
           <ProgramCard program={d} />
+          <ProgramCard program={e} />
 
           {/* Wide CTA — same role as reference banner */}
           <motion.div

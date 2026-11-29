@@ -28,6 +28,7 @@ const badgeIcons = {
   code: Code2,
   python: FileCode2,
   blocks: Boxes,
+  ai: Sparkles,
 };
 
 const floatIcons = {
@@ -35,6 +36,7 @@ const floatIcons = {
   gamepad: Gamepad2,
   chart: BarChart3,
   cube: Boxes,
+  sparkles: Sparkles,
 };
 
 const featureIcons = {
@@ -117,7 +119,7 @@ export default function ProgramsGrid() {
                 className="absolute left-1/2 top-6 bottom-6 w-[3px] -translate-x-1/2 rounded-full"
                 style={{
                   background:
-                    "linear-gradient(180deg, #E8A317 0%, #7C5CBF 35%, #3F9B6A 68%, #E84438 100%)",
+                    "linear-gradient(180deg, #E8A317 0%, #7C5CBF 25%, #3F9B6A 50%, #E84438 75%, #7C5CBF 100%)",
                 }}
               />
               <ul className="relative flex h-full flex-col justify-between py-4">

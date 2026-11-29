@@ -34,6 +34,7 @@ export const navLinks = [
       { label: "CZ Learners", href: "/programs/learner" },
       { label: "CZ Explorers", href: "/programs/explorer" },
       { label: "CZ Creators", href: "/programs/creator" },
+      { label: "AI Explorers", href: "/programs/ai-explorers" },
     ],
   },
   { label: "Blog", href: "/blog" },
