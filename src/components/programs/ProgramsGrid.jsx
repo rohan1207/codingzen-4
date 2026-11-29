@@ -222,7 +222,7 @@ export default function ProgramsGrid() {
                           className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-2xl border bg-white px-4 py-2.5 font-display text-[13px] font-medium text-ink shadow-sm transition hover:bg-ink hover:text-white sm:mt-6"
                           style={{ borderColor: LINE }}
                         >
-                          View Modules
+                          View program
                           <ArrowUpRight size={14} strokeWidth={2.5} />
                         </a>
                       </div>

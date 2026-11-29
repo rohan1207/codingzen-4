@@ -31,6 +31,30 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: "https://codingzen.in/programs/junior",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: "https://codingzen.in/programs/learner",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: "https://codingzen.in/programs/explorer",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: "https://codingzen.in/programs/creator",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: "https://codingzen.in/blog",
       lastModified: new Date(),
       changeFrequency: "weekly",

@@ -37,7 +37,7 @@ const cards = [
 function ProgramCard({ program, className = "" }) {
   return (
     <motion.a
-      href="#trial"
+      href={`/programs/${program.id}`}
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 380, damping: 28 }}
       className={`group relative flex flex-col self-start overflow-hidden rounded-[1.5rem] bg-gradient-to-b p-5 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.28)] sm:rounded-[1.75rem] sm:p-5 ${program.tint} ${className}`}
@@ -102,7 +102,7 @@ export default function Programs() {
             </p>
           </div>
           <a
-            href="#trial"
+            href="/programs"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-medium transition hover:text-ember sm:w-auto sm:justify-start sm:border-0 sm:bg-transparent sm:px-0 sm:min-h-0"
             style={{ color: INK }}
           >

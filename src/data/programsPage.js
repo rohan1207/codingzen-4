@@ -50,7 +50,7 @@ export const learningPrograms = [
     accent: "#E8A317",
     badge: "scratch",
     floatIcon: "game",
-    href: "/programs#junior",
+    href: "/programs/junior",
   },
   {
     id: "learner",
@@ -64,7 +64,7 @@ export const learningPrograms = [
     accent: "#7C5CBF",
     badge: "code",
     floatIcon: "gamepad",
-    href: "/programs#learner",
+    href: "/programs/learner",
   },
   {
     id: "explorer",
@@ -78,7 +78,7 @@ export const learningPrograms = [
     accent: "#3F9B6A",
     badge: "python",
     floatIcon: "chart",
-    href: "/programs#explorer",
+    href: "/programs/explorer",
   },
   {
     id: "creator",
@@ -92,7 +92,7 @@ export const learningPrograms = [
     accent: "#E84438",
     badge: "blocks",
     floatIcon: "cube",
-    href: "/programs#creator",
+    href: "/programs/creator",
   },
 ];
 
