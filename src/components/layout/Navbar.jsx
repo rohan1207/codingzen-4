@@ -20,6 +20,24 @@ function DesktopItem({ link, activeHref, onNavigate }) {
     active || open ? "text-ink" : "text-txt hover:text-ink"
   }`;
 
+  useEffect(() => {
+    if (!hasChildren || !open) return undefined;
+    const onPointerDown = (e) => {
+      if (!e.target.closest?.(`[data-nav-menu="${link.label}"]`)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, hasChildren, link.label]);
+
   if (!hasChildren) {
     return (
       <a
@@ -40,26 +58,13 @@ function DesktopItem({ link, activeHref, onNavigate }) {
     );
   }
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onPointerDown = (e) => {
-      if (!e.target.closest?.(`[data-nav-menu="${link.label}"]`)) {
-        setOpen(false);
-      }
-    };
-    const onKey = (e) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open, link.label]);
-
   return (
-    <div className="relative" data-nav-menu={link.label}>
+    <div
+      className="relative"
+      data-nav-menu={link.label}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <div className={itemClass}>
         <a
           href={link.href}
@@ -104,42 +109,46 @@ function DesktopItem({ link, activeHref, onNavigate }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 2 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute left-0 top-full z-50 mt-2 min-w-[240px] overflow-hidden rounded-md border bg-white py-1 shadow-[0_10px_28px_-10px_rgba(0,0,0,0.2)]"
-            style={{ borderColor: "#E5DFD6" }}
+            className="absolute left-0 top-full z-50 pt-2"
           >
-            {link.children.map((child) => {
-              const childActive =
-                activeHref === child.href ||
-                (typeof child.href === "string" &&
-                  child.href !== "/" &&
-                  activeHref?.startsWith?.(child.href));
-              return (
-                <a
-                  key={`${link.label}-${child.label}`}
-                  role="menuitem"
-                  href={child.href}
-                  {...(child.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  onClick={() => {
-                    if (!child.external) onNavigate(child.href);
-                    setOpen(false);
-                  }}
-                  className={`flex items-center justify-between gap-3 border-l-2 px-3.5 py-2.5 font-display text-[13px] font-medium tracking-[-0.01em] transition ${
-                    childActive
-                      ? "border-ember bg-[#F7F4EE] text-ink"
-                      : "border-transparent text-[#5c564e] hover:border-[#D8D0C4] hover:bg-[#F7F4EE] hover:text-ink"
-                  }`}
-                >
-                  <span>{child.label}</span>
-                  <ArrowUpRight
-                    size={12}
-                    strokeWidth={2.4}
-                    className="shrink-0 opacity-35"
-                  />
-                </a>
-              );
-            })}
+            <div
+              className="min-w-[240px] overflow-hidden rounded-md border bg-white py-1 shadow-[0_10px_28px_-10px_rgba(0,0,0,0.2)]"
+              style={{ borderColor: "#E5DFD6" }}
+            >
+              {link.children.map((child) => {
+                const childActive =
+                  activeHref === child.href ||
+                  (typeof child.href === "string" &&
+                    child.href !== "/" &&
+                    activeHref?.startsWith?.(child.href));
+                return (
+                  <a
+                    key={`${link.label}-${child.label}`}
+                    role="menuitem"
+                    href={child.href}
+                    {...(child.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    onClick={() => {
+                      if (!child.external) onNavigate(child.href);
+                      setOpen(false);
+                    }}
+                    className={`flex items-center justify-between gap-3 border-l-2 px-3.5 py-2.5 font-display text-[13px] font-medium tracking-[-0.01em] transition ${
+                      childActive
+                        ? "border-ember bg-[#F7F4EE] text-ink"
+                        : "border-transparent text-[#5c564e] hover:border-[#D8D0C4] hover:bg-[#F7F4EE] hover:text-ink"
+                    }`}
+                  >
+                    <span>{child.label}</span>
+                    <ArrowUpRight
+                      size={12}
+                      strokeWidth={2.4}
+                      className="shrink-0 opacity-35"
+                    />
+                  </a>
+                );
+              })}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
